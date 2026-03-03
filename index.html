@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BikeMeNow — The Core OS for the Motorcycle Industry</title>
+  <meta name="description" content="BikeMeNow is the core operating system for the motorcycle industry—inventory, compliance, insurance, service booking, sales, and a rider community in one platform." />
+
+  <style>
+    :root{
+      --bg: #0b0f14;
+      --card: #101826;
+      --muted: #9fb0c6;
+      --text: #e8f0ff;
+      --accent: #2FB2FF;
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 18px 55px rgba(0,0,0,.45);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+    body{
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(47,178,255,.25), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(124,92,255,.18), transparent 50%),
+      var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a{ color: inherit; text-decoration: none; }
+    .container{ max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    /* Top bar */
+    header{
+      position: sticky; top: 0;
+      backdrop-filter: blur(12px);
+      background: rgba(11,15,20,.65);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+    .nav{
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0;
+    }
+    .brand{
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; letter-spacing: .3px;
+    }
+    .logo{
+      width: 36px; height: 36px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(47,178,255,1), rgba(124,92,255,1));
+      box-shadow: 0 8px 22px rgba(47,178,255,.18);
+    }
+    nav ul{
+      list-style: none; margin: 0; padding: 0;
+      display: flex; gap: 18px; align-items: center;
+    }
+    nav a{ color: var(--muted); font-weight: 600; font-size: 14px; }
+    nav a:hover{ color: var(--text); }
+    .cta{
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 14px; border-radius: 999px;
+      background: rgba(47,178,255,.14);
+      border: 1px solid rgba(47,178,255,.35);
+      color: var(--text);
+      font-weight: 700; font-size: 14px;
+    }
+    .cta:hover{ background: rgba(47,178,255,.20); }
+
+    /* Hero */
+    .hero{ padding: 64px 0 26px; }
+    .hero-grid{
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 26px;
+      align-items: start;
+    }
+    @media (max-width: 900px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      nav ul{ display: none; }
+    }
+    .badge{
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 12px; border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .dot{
+      width: 8px; height: 8px; border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(47,178,255,.12);
+    }
+    h1{
+      margin: 14px 0 10px;
+      font-size: clamp(34px, 4.2vw, 54px);
+      line-height: 1.05;
+      letter-spacing: -0.5px;
+    }
+    .lead{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 58ch;
+    }
+    .actions{
+      display: flex; gap: 12px; flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .btn{
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 16px; border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight: 800;
+    }
+    .btn:hover{ background: rgba(255,255,255,.09); }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(47,178,255,1), rgba(124,92,255,1));
+      border: none;
+      box-shadow: 0 16px 40px rgba(47,178,255,.20);
+    }
+    .btn.primary:hover{ filter: brightness(1.06); }
+
+    .panel{
+      background: rgba(16,24,38,.75);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .panel h3{ margin: 0 0 8px; font-size: 16px; }
+    .panel p{ margin: 0; color: var(--muted); font-size: 14px; }
+    .stats{
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 10px; margin-top: 14px;
+    }
+    .stat{
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(255,255,255,.04);
+    }
+    .stat b{ display: block; font-size: 18px; }
+    .stat span{ color: var(--muted); font-size: 12px; }
+
+    /* Sections */
+    section{ padding: 34px 0; }
+    .section-title{
+      display: flex; align-items: end; justify-content: space-between; gap: 16px;
+      margin-bottom: 14px;
+    }
+    .section-title h2{ margin: 0; font-size: 22px; }
+    .section-title p{ margin: 0; color: var(--muted); font-size: 14px; max-width: 62ch; }
+
+    .grid{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 900px){ .grid{ grid-template-columns: 1fr; } }
+
+    .card{
+      background: rgba(16,24,38,.70);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .card h3{ margin: 0 0 6px; font-size: 16px; }
+    .card p{ margin: 0; color: var(--muted); font-size: 14px; }
+    .tag{
+      display:inline-block;
+      margin-top: 12px;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(47,178,255,.12);
+      border: 1px solid rgba(47,178,255,.25);
+      color: var(--text);
+    }
+
+    /* Simple form */
+    form{ display: grid; gap: 10px; }
+    .row{ display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 700px){ .row{ grid-template-columns: 1fr; } }
+    label{ font-size: 12px; color: var(--muted); }
+    input, select, textarea{
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus{
+      border-color: rgba(47,178,255,.55);
+      box-shadow: 0 0 0 4px rgba(47,178,255,.12);
+    }
+    textarea{ min-height: 110px; resize: vertical; }
+
+    footer{
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-grid{
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      flex-wrap: wrap;
+    }
+    .small-links{ display: flex; gap: 14px; flex-wrap: wrap; }
+    .small-links a{ color: var(--muted); }
+    .small-links a:hover{ color: var(--text); }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="container">
+    <div class="nav">
+      <div class="brand" aria-label="BikeMeNow">
+        <img src="bikemenow transparent.png" alt="BikeMeNow Logo" style="height:60px;">        <span>BikeMeNow</span>
+      </div>
+
+      <nav aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#platform">Platform</a></li>
+          <li><a href="#community">Community</a></li>
+          <li><a href="#modules">Modules</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+        </ul>
+      </nav>
+
+      <a class="cta" href="#waitlist">Join waitlist</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="badge"><span class="dot"></span>Built for riders, dealers, workshops & brands</div>
+          <h1>The core operating system for the motorcycle industry.</h1>
+          <p class="lead">
+            BikeMeNow connects the entire ecosystem—inventory, sales, service booking, compliance workflows,
+            and a rider community—into one platform that’s fast, modern, and scalable.
+          </p>
+
+          <div class="actions">
+            <a class="btn primary" href="#waitlist">Get early access</a>
+            <a class="btn" href="#modules">Explore modules</a>
+          </div>
+        </div>
+
+        <aside class="panel" aria-label="Quick overview">
+          <h3>What BikeMeNow replaces</h3>
+          <p>Old dealership software + scattered spreadsheets + separate booking tools + disconnected communities.</p>
+
+          <div class="stats" role="list">
+            <div class="stat" role="listitem">
+              <b>1 platform</b><span>One login, one data source</span>
+            </div>
+            <div class="stat" role="listitem">
+              <b>Modular</b><span>Enable only what you need</span>
+            </div>
+            <div class="stat" role="listitem">
+              <b>API-ready</b><span>Integrate partners & tools</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="platform">
+    <div class="container">
+      <div class="section-title">
+        <h2>Platform</h2>
+        <p>Start as a motorcycle community. Scale into the operating system for the whole industry.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Public community app</h3>
+          <p>Rider profiles, meetups, bike listings, and social posts—built for motorcycle culture.</p>
+          <span class="tag">Riders</span>
+        </div>
+        <div class="card">
+          <h3>Dealer & reseller hub</h3>
+          <p>Inventory, pricing, leads, payments, and sales workflows that don’t feel like the 1990s.</p>
+          <span class="tag">Dealers</span>
+        </div>
+        <div class="card">
+          <h3>Workshops & service booking</h3>
+          <p>Online booking, job cards, parts tracking, notifications, and customer history.</p>
+          <span class="tag">Workshops</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modules">
+    <div class="container">
+      <div class="section-title">
+        <h2>Core modules</h2>
+        <p>Pick the modules you need now, and add more as you grow.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Inventory & purchasing</h3>
+          <p>Track incoming bikes, costs, status, photos, docs, and sourcing.</p>
+          <span class="tag">Operations</span>
+        </div>
+        <div class="card">
+          <h3>Compliance workflows</h3>
+          <p>Digitize registration/transport steps, document handling, and checklists.</p>
+          <span class="tag">Compliance</span>
+        </div>
+        <div class="card">
+          <h3>Insurance integrations</h3>
+          <p>Connect insurance quotes and policies to the sale and ownership lifecycle.</p>
+          <span class="tag">Partners</span>
+        </div>
+        <div class="card">
+          <h3>Payments & invoices</h3>
+          <p>Receipts, invoices, deposits, partial payments, and accounting exports.</p>
+          <span class="tag">Finance</span>
+        </div>
+        <div class="card">
+          <h3>CRM & leads</h3>
+          <p>Capture leads from the community and website, auto-follow ups, pipeline view.</p>
+          <span class="tag">Growth</span>
+        </div>
+        <div class="card">
+          <h3>Analytics dashboard</h3>
+          <p>See what sells, where traffic comes from, and what increases repeat customers.</p>
+          <span class="tag">Insights</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="community">
+    <div class="container">
+      <div class="section-title">
+        <h2>Community features</h2>
+        <p>Build trust and network effects: riders bring riders, and businesses benefit from the ecosystem.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Events & rides</h3>
+          <p>Create rides, track attendance, post routes, and share media after.</p>
+          <span class="tag">Engagement</span>
+        </div>
+        <div class="card">
+          <h3>Marketplace</h3>
+          <p>Buy & sell bikes and parts safely with listings, verification, and messaging.</p>
+          <span class="tag">Commerce</span>
+        </div>
+        <div class="card">
+          <h3>Safety & support</h3>
+          <p>Trusted shops, emergency tips, and community guidelines to keep it healthy.</p>
+          <span class="tag">Trust</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="container">
+      <div class="section-title">
+        <h2>Roadmap</h2>
+        <p>Launch the community first, then roll out industry-grade operations as your “OS layer”.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Phase 1 — Community</h3>
+          <p>Profiles, posts, rides, marketplace listings, and basic admin tools.</p>
+          <span class="tag">MVP</span>
+        </div>
+        <div class="card">
+          <h3>Phase 2 — Booking + CRM</h3>
+          <p>Service booking, lead capture, customer history, and notifications.</p>
+          <span class="tag">Growth</span>
+        </div>
+        <div class="card">
+          <h3>Phase 3 — Full OS</h3>
+          <p>Inventory, compliance, integrations, invoicing, analytics, and API ecosystem.</p>
+          <span class="tag">Scale</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="waitlist">
+    <div class="container">
+      <div class="section-title">
+        <h2>Join the waitlist</h2>
+        <p>Get early access and help shape BikeMeNow.</p>
+      </div>
+
+      <div class="panel">
+        <form onsubmit="return handleWaitlist(event)">
+          <div class="row">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@email.com" required />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="role">I am a...</label>
+              <select id="role" name="role" required>
+                <option value="" selected disabled>Choose one</option>
+                <option>Rider</option>
+                <option>Dealer / Reseller</option>
+                <option>Workshop / Mechanic</option>
+                <option>Brand / Partner</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="country">Country</label>
+              <input id="country" name="country" type="text" placeholder="e.g. Sweden" />
+            </div>
+          </div>
+
+          <div>
+            <label for="message">What do you want BikeMeNow to solve?</label>
+            <textarea id="message" name="message" placeholder="Write a short message..."></textarea>
+          </div>
+
+          <button class="btn primary" type="submit">Request early access</button>
+          <p id="formStatus" style="margin:10px 0 0; color: var(--muted); font-size: 13px;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>BikeMeNow</span>
+      </div>
+
+      <div class="small-links">
+        <a href="#platform">Platform</a>
+        <a href="#modules">Modules</a>
+        <a href="#community">Community</a>
+        <a href="#waitlist">Waitlist</a>
+      </div>
+
+      <div>© <span id="year"></span> BikeMeNow. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // tiny UX helpers (no backend here yet)
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function handleWaitlist(event){
+    event.preventDefault();
+
+    const form = event.target;
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    // For now we just show a success message.
+    // Later you can POST this to your backend / Google Sheets / Airtable / etc.
+    const status = document.getElementById("formStatus");
+    status.textContent = `Thanks, ${data.name}! You're on the waitlist. We'll contact you at ${data.email}.`;
+
+    form.reset();
+    return false;
+  }
+</script>
+</body>
+</html>
